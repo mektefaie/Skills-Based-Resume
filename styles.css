@@ -137,6 +137,14 @@ header h1 {
   margin-top: 24px;
 }
 
+/* Sidebar becomes a column that stretches to the height of the main content,
+   so the pattern box below can fill the leftover space */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
 /* Colour themes: each block sets --c (fill), --cd (text), --ct (tint) */
 .blue {
   --c: var(--teal);
@@ -201,6 +209,59 @@ header h1 {
   background: var(--gold);
   border-color: var(--gold);
   color: #2e2106;
+}
+
+/* Sidebar pattern box: fills the leftover space under Technical Toolkit.
+   A handful of individually placed logos with lots of empty space between.
+   Layers are listed top to bottom; each tint gradient fades everything
+   beneath it, so lower groups look softer:
+   - 2 large logos  (~75% visible)
+   - 2 medium logos (~45% visible)
+   - 3 small logos  (~25% visible)
+   Positions are percentages, so the arrangement stays balanced at any height. */
+.sidebar-pattern {
+  flex: 1 1 auto; /* grows to fill the empty space */
+  min-height: 160px; /* stays visible when the layout stacks on mobile */
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--teal);
+  border-radius: var(--radius);
+  margin-bottom: 18px; /* matches the cards so bottoms line up */
+  background-color: var(--teal-t);
+  background-repeat: no-repeat;
+  background-image:
+    /* softens everything */
+    linear-gradient(rgba(226, 242, 244, 0.25), rgba(226, 242, 244, 0.25)),
+    /* large */ url('images/adobe-illustrator.png'),
+    url('images/adobe-illustrator.png'),
+    linear-gradient(rgba(226, 242, 244, 0.4), rgba(226, 242, 244, 0.4)),
+    /* medium */ url('images/adobe-illustrator.png'),
+    url('images/adobe-illustrator.png'),
+    linear-gradient(rgba(226, 242, 244, 0.45), rgba(226, 242, 244, 0.45)),
+    /* small */ url('images/adobe-illustrator.png'),
+    url('images/adobe-illustrator.png'),
+    url('images/adobe-illustrator.png');
+  background-size:
+    100% 100%,
+    92px auto,
+    92px auto,
+    100% 100%,
+    56px auto,
+    56px auto,
+    100% 100%,
+    30px auto,
+    30px auto,
+    30px auto;
+  background-position:
+    0 0,
+    82% 6%,
+    12% 60%,
+    0 0,
+    26% 20%,
+    90% 44%,
+    0 0,
+    58% 36%,
+    68% 88%,
+    8% 94%;
 }
 
 .section-title {
